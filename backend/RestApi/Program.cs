@@ -1,6 +1,5 @@
 using Azure.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration.AzureAppConfiguration;
 using Microsoft.Extensions.Options;
 using Microsoft.FeatureManagement;
 using RestApi;
@@ -23,9 +22,6 @@ builder.Configuration.AddAzureKeyVault(kvUri, defaultCredential);
 
 builder.Configuration.AddAzureAppConfiguration(o =>
 {
-    var appConfigurationConnectionString = builder
-        .Configuration
-        .GetConnectionString("app-configuration");
     o.Connect(appConfigUri, defaultCredential)
         .Select("RestApi:RemoteConfig:*")
         .ConfigureRefresh(r => r.RegisterAll());
